@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<style>
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+
+<body class="bg-gray-50">
+    <header class="flex items-center justify-between px-8 py-4 bg-white shadow-sm sticky top-0 z-50">
+        <!-- Logo -->
+        <div class="text-xl font-bold text-blue-900">
+            Dr. Webo <span class="font-light">& Associates</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <ul class="flex space-x-8 font-medium text-gray-700">
+                <li>
+                    <a href="/client/main.html" class="hover:text-blue-600 transition">Home</a>
+                </li>
+                <li class="relative group">
+                    <button class="hover:text-blue-600 cursor-pointer flex items-center gap-1">
+                        Dental Services
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+
+                    <!-- Dropdown: Grid layout is better for 13 items -->
+                    <div
+                        class="absolute left-0 hidden group-hover:grid grid-cols-1 w-[500px] bg-white shadow-2xl pt-4 rounded-b-3xl p-4 border border-gray-100 transition-all duration-300">
+                        <a href="#" class="px-3 py-2 rounded-lg">General Consultation</a>
+                        <a href="#" class="px-3 py-2 rounded-lg">Restorative Treatments</a>
+                        <a href="#" class="px-3 py-2 rounded-lg">Orthodontics</a>
+                        <a href="#" class="px-3 py-2 rounded-lg">Pediatric Dentistry</a>
+                        <a href="#" class="px-3 py-2 rounded-lg">Oral Surgery</a>
+                        <a href="#" class="px-3 py-2 rounded-lg">Invisalign</a>
+                        <a href="#" class="px-3 py-2 rounded-lg">Teeth Whitening</a>
+                        <a href="#" class="px-3 py-2 rounded-lg">Dental Bridges</a>
+                        <a href="#" class="px-3 py-2 rounded-lg">Dental Crowns</a>
+                        <a href="#" class="px-3 py-2 rounded-lg">Tooth Extraction</a>
+                        <a href="#" class="px-3 py-2 rounded-lg">Root Canal Treatment</a>
+                        <a href="#" class="px-3 py-2 rounded-lg">Dental Braces</a>
+                        <a href="#" class="px-3 py-2 rounded-lg">Teeth Filling</a>
+                    </div>
+                </li>
+                <li>
+                    <a href="#" class="hover:text-blue-600 transition">Our Dentist</a>
+                </li>
+                <li>
+                    <a href="#" class="hover:text-blue-600 transition">Billing & Insurance</a>
+                </li>
+                <li>
+                    <a href="#" class="hover:text-blue-600 transition">Newsroom</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center space-x-4">
+            <button
+                class="bg-blue-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-blue-700 transition cursor-pointer">
+                <a href="#appointmentsPage"
+                    class=" inline-flex items-center justify-center gap-3 text-white px-4 py-2 rounded-2xl font-bold transition-all hover:-translate-y-1 active:scale-95 w-full sm:w-auto">
+                    <span>Book via WhatsApp</span>
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.484 8.412-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.309 1.656zm6.29-4.435c1.611.953 3.398 1.456 5.228 1.458h.005c5.454 0 9.893-4.439 9.896-9.895.002-2.646-1.027-5.131-2.9-6.999-1.871-1.868-4.359-2.898-7.004-2.899-5.456 0-9.894 4.44-9.897 9.895-.001 1.96.489 3.868 1.42 5.532l-.916 3.342 3.42-.897z" />
+                    </svg>
+                </a>
+
+            </button>
+            <button
+                class="p-2 text-red-600 font-bold border-2 border-red-600 rounded-full hover:bg-red-50 transition cursor-pointer">
+                Emergency
+            </button>
+        </div>
+    </header>
+
+    <section class="relative min-h-[80vh] flex items-center overflow-hidden px-8 md:px-16 rounded-md">
+        <!-- bg image -->
+        <div class="absolute inset-0 z-0">
+            <img class="w-full h-full object-cover"
+                src="/client/public/dentist-healthcare-medical-schedule-appointment-concept.jpg"
+                alt="Webo Dental Clinic">
+            <!-- gradient for readability -->
+            <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-black/90"></div>
+        </div>
+
+        <div class="relative z-10 container mx-auto text-white">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-8">
+
+                <!-- Headline -->
+                <div class="max-w-2xl">
+                    <h1 class="text-4xl md:text-7xl font-extrabold leading-tight">
+                        Make an <br> <span class="text-blue-400">Appointment</span>
+                    </h1>
+                </div>
+
+                <!-- Right Side Info -->
+                <div class="text-left md:text-right space-y-6">
+                    <p class="text-xl md:text-2xl font-light text-gray-300">
+                        The best dental clinic in <br>
+                        <span class="font-bold text-white">Nairobi & Eldoret, Kenya</span>
+                    </p>
+
+                    <!-- WhatsApp Link Button -->
+                    <a href="#appointmentsPage" 
+                        class="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold text-lg transition-all transform shadow-2xl">
+                        <span>Book An Appointment</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="appointmentsPage" class="grid grid-cols-1 lg:grid-cols-2 gap-12 p-8 md:p-16 bg-white">
+        <!-- Left Column: The Interactive Form -->
+        <div class="bg-gray-50 rounded-3xl p-8 shadow-sm border border-gray-100">
+            <div class="mb-8">
+                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Online Appointment</span>
+                <h2 class="text-3xl font-bold text-blue-900 mt-2">Book Your Visit Today</h2>
+                <p class="text-gray-500 mt-2">Get a 10% discount on your first appointment!</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8">
+                <!-- Steps Indicator -->
+                <div class="flex flex-col gap-3">
+                    <div class="flex items-center gap-3 bg-blue-900 text-white p-3 rounded-xl">
+                        <div class="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center text-xs">1</div>
+                        <p class="text-sm font-medium">Service Selection</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-white text-gray-400 p-3 rounded-xl border border-gray-200">
+                        <div class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-xs">2</div>
+                        <p class="text-sm font-medium">Date & Time</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-white text-gray-400 p-3 rounded-xl border border-gray-200">
+                        <div class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-xs">3</div>
+                        <p class="text-sm font-medium">Confirmation</p>
+                    </div>
+                </div>
+
+                <!-- Form Content -->
+                <div class="flex-1 space-y-6">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-blue-900 uppercase">Select Dental Service</label>
+                        <select id="whatsappService"
+                            class="w-full p-4 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                            <option value="General Consultation">General Consultation</option>
+                            <option value="Dental Braces">Dental Braces</option>
+                            <option value="Teeth Whitening">Teeth Whitening</option>
+                            <option value="Root Canal">Root Canal Treatment</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-blue-900 uppercase">Your Full Name</label>
+                        <input type="text" id="patientName" placeholder="Enter your name"
+                            class="w-full p-4 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-blue-900 uppercase">Preferred Date</label>
+                        <input type="date" id="appointmentDate"
+                            class="w-full p-4 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-blue-900 uppercase">Preferred Time</label>
+                        <input type="time" id="appointmentTime"
+                            class="w-full p-4 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                    </div>
+
+                    <div class="space-y-3">
+                        <button onclick="bookWithWhatsApp()"
+                            class="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3">
+                            Book with WhatsApp →
+                        </button>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="bookWithEmail()"
+                                class="bg-gray-700 hover:bg-gray-800 text-white font-bold py-3 px-4 rounded-xl text-sm transition">
+                                Book via Email
+                            </button>
+                            <button onclick="addToCalendar()"
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition">
+                                + Google Calendar
+                            </button>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Benefits Card -->
+        <div class="bg-[#09243c] text-white rounded-3xl p-10 flex flex-col justify-center relative overflow-hidden">
+            <!-- Decorative Circle -->
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/10 rounded-full"></div>
+
+            <h3 class="text-2xl font-bold mb-6">Benefits of Scheduling</h3>
+            <hr class="border-white/10 mb-8" />
+
+            <ul class="space-y-5">
+                <li class="flex items-center gap-4 text-gray-300">
+                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    Expert analysis of your oral health
+                </li>
+                <li class="flex items-center gap-4 text-gray-300">
+                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    Choose doctors you trust
+                </li>
+                <li class="flex items-center gap-4 text-gray-300">
+                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    Zero waiting time for reservations
+                </li>
+                <li class="flex items-center gap-4 text-gray-300">
+                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    24/7 Priority support
+                </li>
+            </ul>
+        </div>
+    </section>
+
+
+    <section>
+        <div class="mx-auto text-center mt-20 px-4">
+      <h2 class="font-bold text-4xl md:text-6xl text-blue-900">Accepted Insurance</h2>
+      <p class="mt-4 text-gray-600 max-w-3xl mx-auto">We’ve partnered with the best insurance providers to ensure you
+        access world-class dental services conveniently.</p>
+
+      <!-- Logo Placeholder Grid -->
+      <!-- Wrapper for the scroll -->
+      <div class="mt-10 overflow-hidden relative">
+        <!-- The Scrollable Container -->
+        <div class="flex flex-row overflow-x-auto gap-8 pb-6 px-4 scrollbar-hide snap-x snap-mandatory">
+
+          <!-- Logo Item (Repeat this block for each logo) -->
+          <div class="h-16 w-36 flex-shrink-0 snap-center flex items-center justify-center">
+            <img class="max-h-full max-w-full object-contain"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh9S8RPOy0l5yNrffAdPytQi4cZ-yW91NPlA&s"
+              alt="Jubilee">
+          </div>
+
+          <div class="h-16 w-36 flex-shrink-0 snap-center flex items-center justify-center">
+            <img class="max-h-full max-w-full object-contain"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTGr0uDdOdXtP4O26cuX-zt83FKBhqIcBMVA&s"
+              alt="Madison">
+          </div>
+
+          <div class="h-16 w-36 flex-shrink-0 snap-center flex items-center justify-center">
+            <img class="max-h-full max-w-full object-contain"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrUJP8TnEr_GNKKIoTw8-VDmz1SSzliSw4zg&s"
+              alt="Britam">
+          </div>
+
+          <div class="h-16 w-36 flex-shrink-0 snap-center flex items-center justify-center">
+            <img class="max-h-full max-w-full object-contain"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRirUEBY4fyK-ZXRGo3DWceiAANPGdMDK1jRw&s"
+              alt="GA Insurance">
+          </div>
+
+          <div class="h-16 w-36 flex-shrink-0 snap-center flex items-center justify-center">
+            <img class="max-h-full max-w-full object-contain"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSePEMdiZpjbsal5FCKaMwPXWAXhxTFQ9YiHw&s"
+              alt="CIC">
+          </div>
+
+          <div class="h-16 w-36 flex-shrink-0 snap-center flex items-center justify-center">
+            <img class="max-h-full max-w-full object-contain"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG-DrWZAm6l08dZDC50G9mUeEkNDD2Dxd1qQ&s"
+              alt="Old Mutual">
+          </div>
+
+          <div class="h-16 w-36 flex-shrink-0 snap-center flex items-center justify-center">
+            <img class="max-h-full max-w-full object-contain"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD0SPZ-F53JYiS8TukS165tW3zYALBWz7oDQ&s"
+              alt="APA">
+          </div>
+          <div class="h-16 w-36 flex-shrink-0 snap-center flex items-center justify-center">
+            <img class="max-h-full max-w-full object-contain"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvuyTqUT4zZl17Tb8D1x4pL-qduV8zLz5OHw&s"
+              alt="CIC">
+          </div>
+          <div class="h-16 w-36 flex-shrink-0 snap-center flex items-center justify-center">
+            <img class="max-h-full max-w-full object-contain"
+              src="https://icealion.co.ug/wp-content/uploads/2021/03/cropped-cropped-ICEA-LION-LOGO-Horizontal-UG-01-1.png"
+              alt="ICEA">
+          </div>
+          <div class="h-16 w-36 flex-shrink-0 snap-center flex items-center justify-center">
+            <img class="max-h-full max-w-full object-contain"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjNlohAkB3ugXxdo3hF2lQxaWQIiUqIlNQ2w&s"
+              alt="AON">
+          </div>
+
+        </div>
+      </div>
+    </div>
+    </section>
+</body>
+
+
+<script>
+    function getBookingDetails() {
+        return {
+            service: document.getElementById('whatsappService').value,
+            name: document.getElementById('patientName').value,
+            date: document.getElementById('appointmentDate').value,
+            time: document.getElementById('appointmentTime').value,
+            phone: "254798125596",
+            email: "williamsted1001@gmail.com"
+        };
+    }
+
+    function bookWithWhatsApp() {
+        const details = getBookingDetails();
+        if (!details.name || !details.date || !details.time) return alert("Please fill in the details");
+
+        const text = `Hello Dr.Webo Clinic, I am ${details.name}. I'd like to book ${details.service} on ${details.date} at ${details.time}`
+        window.open(`https://wa.me/${details.phone}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function bookWithEmail() {
+        const details = getBookingDetails();
+        if (!details.name) return ("Please enter your name");
+
+        const subject = `Appointment Booking - ${details.name}`;
+        const body = `Hello Dr.Webo Clinic, I am ${details.name}. I'd like to book ${details.service} on ${details.date} at ${details.time}`
+        window.location.href = `mailto:${details.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    }
+
+   function addToCalendar() {
+    const d = getBookingDetails();
+    if(!d.date || !d.time) return alert("Select date and time first");
+    
+    // Format date for Google Calendar (YYYYMMDDTHHMMSSZ)
+    const startDateTime = d.date.replace(/-/g, '') + 'T' + d.time.replace(/:/g, '') + '00';
+    const url = `https://calendar.google.com+(${d.service})&dates=${startDateTime}/${startDateTime}&details=Appointment+at+Webo+Dental+Clinic+for+${d.name}`;
+    window.open(url, '_blank');
+}
+
+    document.getElementById('appointmentDate').min = new Date().toISOString().split("T")[0];
+
+</script>
+
+</html>
